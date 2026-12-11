@@ -51,7 +51,7 @@ def _registruj_font():
 
 _font_err = _registruj_font()
 if _font_err is not None:
-    st.error(f"❌ Nepodarilo sa načítať font DejaVuSans: {_font_err}\n\nUisti sa, že DejaVuSans.ttf je dostupný.")
+    st.error(f"❌ Nepodarilo sa načítať font DejaVuSans: {_font_err}\n\nUistite sa, že DejaVuSans.ttf je dostupný.")
     st.stop()
 
 # ════════════════════════════════════════════════════════════════
@@ -104,7 +104,7 @@ def _secret(key: str) -> str:
         return val.strip()
     st.error(
         f"❌ Chýba povinná konfigurácia: `{key}`\n\n"
-        f"V Streamlit Cloud Secrets (Settings → Secrets) pridaj:\n"
+        f"V Streamlit Cloud Secrets (Settings → Secrets) pridajte:\n"
         f"```\n{key} = \"sem_vloz_id\"\n```\n"
         f"Dostupné kľúče v secrets: `{list(st.secrets.keys()) if hasattr(st, 'secrets') else 'N/A'}`"
     )
@@ -127,7 +127,7 @@ def _secret_nested(section: str, key: str) -> str:
         return val.strip()
     st.error(
         f"❌ Chýba povinná konfigurácia: sekcia `[{section}]`, kľúč `{key}`\n\n"
-        f"V Streamlit Cloud Secrets pridaj:\n"
+        f"V Streamlit Cloud Secrets pridajte:\n"
         f"```\n[{section}]\n{key} = \"sem_vloz_id\"\n```"
     )
     st.stop()
@@ -963,7 +963,7 @@ def zobraz_kontrolu(vybrany_datum, prev, anomalie, upozornenia):
         st.success("✓ Watchdog: žiadne anomálie.")
         return
 
-    casti = ["**⚠️ Pred odoslaním reportu skontroluj:**"]
+    casti = ["**⚠️ Pred odoslaním reportu skontrolujte:**"]
     if anomalie:
         riadky = []
         for anomalia in anomalie:
@@ -976,7 +976,7 @@ def zobraz_kontrolu(vybrany_datum, prev, anomalie, upozornenia):
     if upozornenia:
         casti.append(f"**Upozornenia ({len(upozornenia)})**\n\n" + "\n".join(f"- {u}" for u in upozornenia))
     if anomalie:
-        casti.append("Po oprave v Google vygeneruj report znova – report má ešte pôvodné hodnoty.")
+        casti.append("Po oprave v Google vygenerujte report znova – report má ešte pôvodné hodnoty.")
     st.warning("\n\n".join(casti))
 
 # ════════════════════════════════════════════════════════════════
@@ -996,14 +996,14 @@ if logo_b64_header:
                 Prevádzkový report - Cigeľ
             </div>
             <div style="font-size:1rem; color:#888; margin-top:4px;">
-                Vyber dátum a vygeneruj report, ktorý si môžeš skopírovať do mailu.
+                Vyberte dátum a vygenerujte report, ktorý si môžete skopírovať do mailu.
             </div>
         </div>
     </div>
     """, unsafe_allow_html=True)
 else:
     st.title("🏭 Prevádzkový report - Cigeľ")
-    st.write("Vyber dátum a vygeneruj report, ktorý si môžeš skopírovať do mailu.")
+    st.write("Vyberte dátum a vygenerujte report, ktorý si môžete skopírovať do mailu.")
 st.caption(f"Verzia {VERZIA}")
 
 dnes = datetime.datetime.today().date()
@@ -1022,7 +1022,7 @@ if st.button("🚀 Generuj report", type="primary"):
     den = vybrany_datum.day
     if mesiac not in PREVADZKA_SHEETS:
         st.error(f"❌ Mesiac {mesiac} nie je nakonfigurovaný v `PREVADZKA_SHEETS`. "
-                 f"Doplň `sheet_id` a GIDs pre tento mesiac do konfigurácie.")
+                 f"Doplňte `sheet_id` a GIDs pre tento mesiac do konfigurácie.")
         st.stop()
 
     anomalie, upozornenia = [], []
@@ -1031,7 +1031,7 @@ if st.button("🚀 Generuj report", type="primary"):
         prev = nacitaj_prevadzkove_udaje(mesiac, den, anomalie, upozornenia)
 
     if prev is None:
-        st.error("❌ Hárok „Mesiac“ sa nepodarilo načítať z Google Sheets. Skús to znova o chvíľu.")
+        st.error("❌ Hárok „Mesiac“ sa nepodarilo načítať z Google Sheets. Skúste to znova o chvíľu.")
         st.stop()
 
     pociatocny_stav = dodavky["pociatocny_stav"]
@@ -1085,11 +1085,11 @@ if st.button("🚀 Generuj report", type="primary"):
     html_table = logo_html + html_tabulka(riadky_prevadzka, "#8CC63F")
     html_stiepka_info = html_tabulka(riadky_stiepka, "#5A5A5A", nadpis="Informácie o zásobe štiepky")
 
-    st.success("Report bol úspešne vygenerovaný! Skopíruj si ho nižšie.")
+    st.success("Report bol úspešne vygenerovaný! Skopírujte si ho nižšie.")
     zobraz_kontrolu(vybrany_datum, prev, anomalie, upozornenia)
     st.divider()
 
-    st.markdown("**Predmet e-mailu (skopíruj text nižšie):**")
+    st.markdown("**Predmet e-mailu (skopírujte text nižšie):**")
     st.code(f"Prevádzkový záznam - hodnoty za {vybrany_datum.strftime('%d.%m.%Y')}", language="text")
     st.write("")
 
